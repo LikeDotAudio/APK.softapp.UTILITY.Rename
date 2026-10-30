@@ -12,4 +12,4 @@ Is `UTILITY.Rename` deployed? Written by `.apk.scripts/smoke.py` from the module
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/MANAGEMENT_AND_UTILITIES/UTILITY.Rename`
 
-<!-- smoke:sig 7c190ad74c06 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 6341ec2e67d2 since 2026-10-30 12:51 EDT -->
