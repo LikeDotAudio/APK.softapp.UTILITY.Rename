@@ -43,6 +43,8 @@ The principles the code follows, and where it shows them:
 - **One app, many windows.** This repository is a manifest, not a copy: every Scanalyzer screen is the same build opened with `?solo=1#/<tab>`. — `Web_Front/src/soloWindow.ts`
 - **Where it does not hold:** the manifest declares a bus display topic, but the screen speaks no MQTT; its only way out is the downloaded script and the parent-frame `postMessage`.
 
+The wiki — [start here](Documentation/README.md): [PRINCIPLES](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md), [ARCHITECTURE](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md), [DELIVERY](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md).
+
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
