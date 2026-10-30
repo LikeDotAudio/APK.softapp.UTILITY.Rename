@@ -42,3 +42,7 @@ The principles the code follows, and where it shows them:
 - **Remember the user's recipe.** Subfolder, prepend and append slots are stored in LocalStorage (`scanalyzer_rename_*`) and restored on load. — `RenameTab.tsx`
 - **One app, many windows.** This repository is a manifest, not a copy: every Scanalyzer screen is the same build opened with `?solo=1#/<tab>`. — `Web_Front/src/soloWindow.ts`
 - **Where it does not hold:** the manifest declares a bus display topic, but the screen speaks no MQTT; its only way out is the downloaded script and the parent-frame `postMessage`.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
