@@ -27,8 +27,7 @@ Two files: `display.json` (launcher id `Scanalyzer_Rename`, group `Scanalyzer`, 
 
 ## Data contract (from `display.json`)
 
-| Field | Value | True in code? |
-|---|---|---|
-| `arraysIn` | `rename_token_rules`, `target_sample_list` | Yes — the slots and `filteredData`. |
-| `dataOut` | `bash_rename_script`, `powershell_rename_script` | Partly — a Python script is offered too. |
-| `dataChannels` | `APK.audio/Gui/Display/Scanalyzer_Rename`, `apkos/scanalyzer/handoff` | The first is a launcher topic nothing publishes; the second is the `postMessage` contract, not MQTT. |
+`display.json` declares no `arraysIn`, `dataOut` or `dataChannels` (dropped by LOOSE-display-3: no
+code read them, the front end speaks no MQTT, and `apkos/scanalyzer/handoff` was the `postMessage`
+contract, not a bus topic). What comes out is the downloaded Bash, PowerShell or Python script and
+the parent-frame `postMessage`.
