@@ -7,4 +7,4 @@
 ## Kept by design (2026-10-30 audit)
 
 - **A whole submodule for one tile slot.** Nested repos stay submodules — the owner wants the modularity — so this folder keeps its own remote and wiki even though it holds no code.
-- **The contract runs inward, by path.** The OS display owns the tile; this folder only has to exist where the display says. `check_launcher.py` makes that path visible from here.
+- **The contract runs inward, by path.** The OS display owns the tile; this folder only has to exist where the display says. `tools/check-launcher.py` makes that path visible from here.

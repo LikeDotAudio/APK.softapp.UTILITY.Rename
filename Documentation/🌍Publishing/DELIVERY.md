@@ -10,11 +10,11 @@ Nothing is built here. The tile reaches people in two ways, both from the OS dis
 
 ## Test
 
-`python3 check_launcher.py` from a monorepo checkout: exactly one OS display names this folder as its `launcher`, and `OS/system/project-apps.json` lists the folder with `declared: true`. No CI by the root's rule; run it before moving the folder or after `build_os_manifests.py`.
+`python3 tools/check-launcher.py` from a monorepo checkout: exactly one OS display names this folder as its `launcher`, the folder carries no `display.json` of its own, and `OS/system/project-apps.json` has the display's tile for it (name, icon, route). No CI by the root's rule; run it before moving the folder or after `build_os_manifests.py`.
 
 ## Delivered from the 2026-10-30 audit
 
 The Rename tile is an OS launcher pointer (display `Scanalyzer_Rename`) onto SCANALYZER.Like.audio's `#/rename` screen.
 
-- **The `launcher` path contract is checked from this side** — new `check_launcher.py` resolves the expected `APK:Softapps/…` path from the folder's own location, requires exactly one OS display to name it and `project-apps.json` to declare it. Verified: `python3 check_launcher.py` → OK (filed by `PODS/POD.THIN/OS/Scanalyzer Rename/display.json`). The monorepo smoke page (`.apk.scripts/smoke.py`, root-owned) still runs only `pushed`; this script is the local one-command check.
+- **The `launcher` path contract is checked from this side** — new `tools/check-launcher.py` resolves the expected `APK:Softapps/…` path from the folder's own location, requires exactly one OS display to name it and `project-apps.json` to declare it. Verified: `python3 tools/check-launcher.py` → OK (filed by `PODS/POD.THIN/OS/Scanalyzer Rename/display.json`). Since 2026-10-31 (LOOSE-rename-launcher-check) it is `tools/check-launcher.py`, the same file HARDWARE.Devices and HARDWARE.BareMetal carry (it also holds that this folder has no `display.json` of its own and that the Launch Pad tile is the display's name, icon and route), so the monorepo smoke page (`.apk.scripts/smoke.py`, `launcher` column) runs it. Verified: 5 ok, exit 0.
 - **A submodule that only holds a tile slot** — Kept by design: nested repos stay submodules (owner decision); recorded in PRINCIPLES.

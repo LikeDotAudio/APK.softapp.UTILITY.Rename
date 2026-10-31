@@ -17,17 +17,17 @@ This folder is a place in the Launch Pad tree and nothing more. It holds the **R
 ## Scorecard
 | Category | Score (0–3) | Finding |
 |---|---|---|
-| Coupling & Cohesion | 3 | The repo references nothing; its folder path, the contract another repo holds, is checked from this side by `check_launcher.py`. |
+| Coupling & Cohesion | 3 | The repo references nothing; its folder path, the contract another repo holds, is checked from this side by `tools/check-launcher.py`. |
 | Boundary Integrity | 3 | Nothing to wrap: no code, no libraries, no payloads. |
 | Duplication Control | 3 | The drifting copy of the display was removed today (`739c574`); the OS display is now the only source. |
-| Testing & Contracts | 3 | `check_launcher.py` tests the path contract from here (display ↔ folder ↔ project-apps.json). |
+| Testing & Contracts | 3 | `tools/check-launcher.py` tests the path contract from here (display ↔ folder ↔ project-apps.json). |
 | Change management | 3 | The README records why the old `display.json` went and at which commit (`a267335`). Moving the folder needs a coordinated edit of the display's `launcher`. |
 Score key: 3 meets the standard · 2 minor gaps · 1 significant gaps · 0 absent / violated.
 
 ## Findings
 1. **Good: one source of truth.** Before 2026-10-30 this folder carried its own `display.json`, a copy of the OS display with the same id and topic, and the two drifted. Commit `739c574` deleted it, so the tile is now generated from `PODS/POD.THIN/OS/Scanalyzer Rename/display.json` ([README](../../README.md)). This is DRY done right.
 2. **No code, so no boundary or duplication risk.** The repository has one check script and no topics or dependencies.
-3. **Good: the one contract is checked here.** `check_launcher.py` fails when the OS display's `launcher` and this folder disagree or `project-apps.json` stops declaring it.
+3. **Good: the one contract is checked here.** `tools/check-launcher.py` fails when the OS display's `launcher` and this folder disagree or `project-apps.json` stops declaring it.
 
 Every other finding was delivered or kept by design — see [🌍Publishing/DELIVERY.md](../%F0%9F%8C%8DPublishing/DELIVERY.md#delivered-from-the-2026-10-30-audit).
 
