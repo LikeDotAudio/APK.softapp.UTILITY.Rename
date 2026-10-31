@@ -1,33 +1,10 @@
 # Architecture — UTILITY.Rename
 
-← [Wiki home](../README.md)
+| Piece | Where |
+|---|---|
+| The window | `PODS/POD.THIN/OS/Scanalyzer Rename/display.json` — id `Scanalyzer_Rename`, topic `APK.audio/Gui/Display/Scanalyzer_Rename` |
+| What it opens | the page `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/rename` |
+| This folder's tile | generated: that display's `"launcher": "APK:Softapps/MANAGEMENT_AND_UTILITIES/UTILITY.Rename"`, read by `launcher_mirrors()` and used by `walk_project()` as the manifest of a folder with no `display.json` of its own (`PODS/POD.THIN/WEB.OsApi/SRC/server.py`) |
+| Snapshot | `PODS/POD.THIN/OS/system/project-apps.json`, written by `PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py` |
 
-## What is in this repo
-
-Two files: `display.json` (launcher id `Scanalyzer_Rename`, group `Scanalyzer`, sub-group
-`4 · Produce`, class `execution`) and `README.md`. No code. The launcher opens
-
-    APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/rename
-
-## How it works (in Scanalyzer's `Web_Front/`)
-
-1. **Open.** `?solo=1` sets `SOLO` in `src/soloWindow.ts` (line 28), so the build draws one
-   screen inside an APK:OS window; `#/rename` picks the tab from `TAB_IDS` in `src/App.tsx`.
-   Without `?solo=1` the same URL opens full Scanalyzer with its tab strip.
-2. **Input.** The rows Scanalyzer has already analyzed (`filteredData`). The tab analyzes no
-   audio itself.
-3. **Compose.** `src/components/RenameTab/RenameTab.tsx` lays out token slots (subfolders,
-   prepend, append) over a virtualized preview. `src/renameConfig.ts` defines the tokens
-   (`TOKEN_LABELS`, line 6), reads each from a row (`tokenValue`) and builds the new name
-   (`generateNewName`). Slots persist in `localStorage`.
-4. **Hand over.** `buildScript(plan, kind, mode, resample)` in `src/renameScript.ts` writes
-   `bash`, `powershell` or `python` text in `copy` or `move` mode, optionally resampling
-   with `ffmpeg -ar <rate>` and a bit depth (`keep`/`16`/`24`/`32f`). The user downloads and
-   runs it; failures go to `rename_errors.log`.
-
-## Data contract (from `display.json`)
-
-`display.json` declares no `arraysIn`, `dataOut` or `dataChannels` (dropped by LOOSE-display-3: no
-code read them, the front end speaks no MQTT, and `apkos/scanalyzer/handoff` was the `postMessage`
-contract, not a bus topic). What comes out is the downloaded Bash, PowerShell or Python script and
-the parent-frame `postMessage`.
+The match is on the portal path as a suffix of the walked path, so the same `launcher` finds this folder in a checkout (`PODS/POD.THIN/Softapps/MANAGEMENT_AND_UTILITIES/UTILITY.Rename`) and in the image (`Softapps/MANAGEMENT_AND_UTILITIES/UTILITY.Rename`).
