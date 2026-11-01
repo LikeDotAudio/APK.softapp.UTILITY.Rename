@@ -18,3 +18,6 @@ The Rename tile is an OS launcher pointer (display `Scanalyzer_Rename`) onto SCA
 
 - **The `launcher` path contract is checked from this side** — new `tools/check-launcher.py` resolves the expected `APK:Softapps/…` path from the folder's own location, requires exactly one OS display to name it and `project-apps.json` to declare it. Verified: `python3 tools/check-launcher.py` → OK (filed by `PODS/POD.THIN/OS/Scanalyzer Rename/display.json`). Since 2026-10-31 (LOOSE-rename-launcher-check) it is `tools/check-launcher.py`, the same file HARDWARE.Devices and HARDWARE.BareMetal carry (it also holds that this folder has no `display.json` of its own and that the Launch Pad tile is the display's name, icon and route), so the monorepo smoke page (`.apk.scripts/smoke.py`, `launcher` column) runs it. Verified: 5 ok, exit 0.
 - **A submodule that only holds a tile slot** — Kept by design: nested repos stay submodules (owner decision); recorded in PRINCIPLES.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
