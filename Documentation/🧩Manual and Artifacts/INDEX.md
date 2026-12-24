@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — UTILITY.Rename |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.UTILITY.Rename — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — UTILITY.Rename |
 <!-- /wiki:index -->
