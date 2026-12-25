@@ -19,3 +19,10 @@ Edit `PODS/POD.THIN/OS/Scanalyzer Rename/display.json` — the one source — th
 
 ## 📚 Wiki
 Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
+
+## Documentation
+
+- [Manual](Documentation/🧩Manual%20and%20Artifacts/MANUAL.md)
+- [Contracts](Documentation/🤝Standards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/🏛Philosophy/CHARACTER.md)
+- [Development ideas](Documentation/💡Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
