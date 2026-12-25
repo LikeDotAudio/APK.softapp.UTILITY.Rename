@@ -29,3 +29,17 @@ The Rename screen (not this repository) keeps the three field lists in browser l
 
 ## Output scripts
 `rename_samples.sh`, `rename_samples.ps1` or `rename_samples.py` (`Web_Front/src/renameScript.ts:109-111`).
+
+## `tools/check-launcher.py`
+| Contract | Value | Kept at |
+|---|---|---|
+| Arguments and environment | None; run `python3 tools/check-launcher.py` | `tools/check-launcher.py:18` |
+| Monorepo detection | The first parent that holds `PODS/POD.THIN/OS`; else it prints `skip:` and exits 0 | `tools/check-launcher.py:31-34` |
+| Portal path compared | `APK:Softapps/` plus this folder's path under `PODS/POD.THIN/Softapps` | `tools/check-launcher.py:36-37` |
+| Route rule | `#/` plus the display `id` in lower case, other characters changed to `-` | `tools/check-launcher.py:60` |
+| Snapshot read | `PODS/POD.THIN/OS/system/project-apps.json`, node whose `path` is this repo path; `name`, `icon`, `route` compared | `tools/check-launcher.py:71-77` |
+| Output lines | `ok    …` or `FAIL  …`, one per check | `tools/check-launcher.py:41-44` |
+
+## Audit coverage
+Read in full: `README.md`, `tools/check-launcher.py`, and the OS display `Scanalyzer Rename/display.json` (outside this repo).
+Not read: `Documentation/` other than this file.
